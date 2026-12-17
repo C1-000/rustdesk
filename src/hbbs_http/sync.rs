@@ -316,7 +316,6 @@ const BLOCKED_CONFIG_OPTIONS: &[&str] = &[
     keys::OPTION_API_SERVER,
     keys::OPTION_RELAY_SERVER,
     keys::OPTION_KEY,
-    keys::OPTION_ICE_SERVERS,
     // Transport security.
     keys::OPTION_ALLOW_INSECURE_TLS_FALLBACK,
     keys::OPTION_ALLOW_WEBSOCKET,
@@ -588,7 +587,6 @@ mod strategy_tests {
                 "api-server",
                 "relay-server",
                 "key",
-                "ice-servers",
                 "allow-insecure-tls-fallback",
                 "allow-websocket",
                 "websocket-port",
@@ -622,6 +620,19 @@ mod strategy_tests {
                 ])
             );
         }
+    }
+
+    #[test]
+    fn strategy_can_set_ice_servers() {
+        let mut options = HashMap::from([(
+            "ice-servers".to_owned(),
+            "stun:stun.example.com:3478".to_owned(),
+        )]);
+        filter_config_options(&mut options);
+        assert_eq!(
+            options.get("ice-servers").map(String::as_str),
+            Some("stun:stun.example.com:3478")
+        );
     }
 
     #[test]
